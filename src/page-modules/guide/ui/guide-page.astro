@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/base.astro';
+import { localPath } from '../../../shared/lib/paths';
+---
+<Base title="Guide · Astro AI-first" description="A practical guide to choosing and shipping a static Astro project with an AI coding agent.">
+  <a class="back" href={localPath()}>← Back to starter</a>
+  <article class="guide">
+    <p class="label">Engineering guide</p><h1>From intent to evidence.</h1>
+    <p class="lede">A small repeatable workflow for AI-assisted frontend projects.</p>
+    <h2>1. Start with the right architecture</h2>
+    <p>Choose Astro when most content can be rendered before the browser loads it. Choose the <a href="https://github.com/kostia7alania/vue-ai-first-starter">Vue starter</a> when client-side application state is the central concern. Use Astro with Vue islands when a content page needs a truly complex interactive section.</p>
+    <h2>2. Start the project</h2>
+    <pre><code>pnpm install --frozen-lockfile --ignore-scripts
+pnpm dev</code></pre>
+    <h2>3. Give the agent a contract</h2>
+    <p>Describe the user outcome, acceptance checks and constraints. Read <code>AGENTS.md</code>. Keep page composition in <code>src/pages/</code>, layout in <code>src/layouts/</code>, page-owned UI, models and tests in <code>src/page-modules/</code>, reusable primitives in <code>src/shared/</code>.</p>
+    <h2>4. Verify before publishing</h2>
+    <pre><code>pnpm exec playwright install chromium
+pnpm verify</code></pre>
+    <p>Type checking includes Astro templates. Unit tests cover the decision logic; browser tests verify interaction, layout and real static routes. CI builds and verifies the deployment artifact.</p>
+    <details><summary>Why not TypeScript 7 here?</summary><p>The pinned Astro checker declares TypeScript 5 or 6 support. This starter pins TypeScript 6.0.3 rather than claiming native TS7 checks that the published toolchain does not support.</p></details>
+    <details><summary>Why not hydrate every component?</summary><p>Most pages are already meaningful HTML. Astro components render statically; client scripts or framework islands are explicit and should serve a demonstrated behavior.</p></details>
+    <a class="button primary" href="https://github.com/kostia7alania/astro-ai-first-starter">Open source repository ↗</a>
+  </article>
+</Base>

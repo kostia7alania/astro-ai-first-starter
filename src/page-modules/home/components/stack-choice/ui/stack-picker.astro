@@ -1,0 +1,39 @@
+---
+import { choices } from '../lib';
+---
+<section id="choose" class="chooser" aria-labelledby="choose-title">
+  <div>
+    <p class="label">Stack decision</p>
+    <h2 id="choose-title">What are you building?</h2>
+    <p class="muted">Try the decision rule. The recommendation updates without a framework runtime.</p>
+  </div>
+  <div class="picker">
+    <fieldset>
+      <legend class="visually-hidden">Choose your project type</legend>
+      <label><input type="radio" name="kind" value="content" checked /> <span><strong>Content-first</strong><small class="option-description">Landing, docs, blog, catalogue</small></span></label>
+      <label><input type="radio" name="kind" value="application" /> <span><strong>App-first</strong><small class="option-description">Dashboard, editor, internal tool</small></span></label>
+      <label><input type="radio" name="kind" value="hybrid" /> <span><strong>Mixed</strong><small class="option-description">Public website with small interactive regions</small></span></label>
+    </fieldset>
+    <div class="recommendation">
+      <p class="label">Start with</p>
+      <p id="pick-result" class="result" aria-live="polite">{choices.content.title}</p>
+      <p id="pick-reason">{choices.content.rationale}</p>
+    </div>
+  </div>
+  <noscript><p>Without JavaScript, use the comparison below: Astro for content, Vue for apps, Astro with Vue islands for hybrid pages.</p></noscript>
+</section>
+<script>
+  import { recommend } from '../lib';
+
+  const result = document.querySelector('#pick-result');
+  const reason = document.querySelector('#pick-reason');
+  for (const input of document.querySelectorAll<HTMLInputElement>('input[name="kind"]')) {
+    input.addEventListener('change', () => {
+      const choice = recommend(input.value);
+      if (input.checked && choice && result && reason) {
+        result.textContent = choice.title;
+        reason.textContent = choice.rationale;
+      }
+    });
+  }
+</script>

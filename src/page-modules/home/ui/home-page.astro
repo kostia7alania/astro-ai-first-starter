@@ -1,0 +1,52 @@
+---
+import Base from '../../../layouts/base.astro';
+import { StackPicker } from '../components/stack-choice';
+import { localPath } from '../../../shared/lib/paths';
+---
+<Base title="Astro AI-first starter" description="Build content-first sites with Astro, static HTML, explicit islands and a tested AI-first engineering workflow.">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="label">Content-first template / 01</p>
+      <h1>Less JavaScript.<br /> More website.</h1>
+      <p class="lede">Start with static HTML, then add interaction where it earns its place. A real Astro starter for humans and coding agents, with a clear contract from the first commit.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/kostia7alania/astro-ai-first-starter/generate">Use this template ↗</a>
+        <a class="button secondary" href={localPath('guide/')}>Read the guide</a>
+      </div>
+      <p class="stack-line">Astro 7 · TypeScript 6 · pnpm · Playwright</p>
+    </div>
+    <aside class="architecture" aria-label="Static-first architecture">
+      <div class="panel-top"><span>build → browser</span><span class="signal">● static by default</span></div>
+      <div class="render-block"><span class="label">Build time</span><strong>Astro pages + layouts</strong><small>HTML, CSS, metadata</small></div>
+      <div class="connector" aria-hidden="true"></div>
+      <div class="render-block browser"><span class="label">Browser</span><strong>Ready-to-read page</strong><small>No hydration for static content</small><div class="island">+ optional island <span>only where needed</span></div></div>
+      <div class="panel-bottom"><code>pnpm verify</code><span>checks → deploy</span></div>
+    </aside>
+  </section>
+  <section class="proof" aria-label="Template characteristics">
+    <div><strong>Static</strong><span>No backend or AI API required</span></div>
+    <div><strong>Strict</strong><span>Astro and TypeScript checks</span></div>
+    <div><strong>Tested</strong><span>Unit and Chromium browser tests</span></div>
+  </section>
+  <StackPicker />
+  <section class="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">Two starters, one engineering contract.</h2>
+    <div class="comparison">
+      <article>
+        <span class="tag">This template</span><h3>Astro</h3>
+        <p>Best for marketing, docs, portfolios, articles, SEO and fast content pages. Add framework islands only for complex interactive sections.</p>
+        <a href="https://github.com/kostia7alania/astro-ai-first-starter">Astro repository ↗</a>
+      </article>
+      <article>
+        <span class="tag alt">Companion template</span><h3>Vue + Vite</h3>
+        <p>Best for admin panels, product apps and complex client-side workflows. Shared state and component-driven UI are first-class.</p>
+        <a href="https://github.com/kostia7alania/vue-ai-first-starter">Vue repository ↗</a>
+      </article>
+    </div>
+  </section>
+  <section class="workflow" aria-labelledby="workflow-title">
+    <h2 id="workflow-title">Give an agent a task, not a maze.</h2>
+    <ol><li><strong>Specify</strong><span>Define the outcome and acceptance criteria.</span></li><li><strong>Implement</strong><span>Keep static content static and isolate changes.</span></li><li><strong>Verify</strong><span>Run repeatable checks, review the diff and report evidence.</span></li></ol>
+    <a href={localPath('guide/')}>See the complete workflow →</a>
+  </section>
+</Base>

@@ -1,0 +1,12 @@
+packages:
+  - .
+minimumReleaseAge: 1440
+allowBuilds:
+  sharp: false
+# Temporary, scoped remediation for SVGO's selector dependencies.
+# Re-evaluate once SVGO supports patched versions upstream.
+overrides:
+  "svgo>css-select": 7.0.0
+  "svgo>css-what": 8.1.0
+  "css-select>domutils": 4.1.2
+  "css-select>css-what": 8.1.0
