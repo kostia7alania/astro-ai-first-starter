@@ -11,7 +11,7 @@
     "dev": "astro dev --host 127.0.0.1",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1",
-    "typecheck": "astro check",
+    "typecheck": "astro check && vue-tsc --noEmit -p tsconfig.vue.json",
     "lint": "biome ci .",
     "format": "biome format --write .",
     "test": "node --test 'src/**/test/*.test.ts'",
@@ -23,14 +23,21 @@
     "check:svg": "node scripts/check-svg-pipeline.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/vue": "7.1.7",
+    "@nuxt/ui": "4.13.3",
     "astro": "7.5.7",
-    "@astrojs/markdown-remark": "7.4.0"
+    "vue": "3.5.48",
+    "vue-router": "5.7.7"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@biomejs/biome": "2.6.12",
+    "@iconify-json/lucide": "1.2.171",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
-    "typescript": "6.0.3"
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.4.5"
   }
 }

@@ -9,3 +9,5 @@ Build the smallest complete user-facing change. Read this contract, relevant sou
 - Browser behavior must be keyboard-accessible, adaptive and usable without runtime JS when practical.
 - Run `pnpm verify` for behavior changes. Structure checks prevent tests escaping their owning test/ directories or becoming Astro routes. Report exact outcomes and unverified items. Build success is not browser verification.
 - Review the diff independently against acceptance criteria. Do not publish without authorization.
+
+- Dark-first presentation: use the shared semantic palette and Tailwind utilities, no forced runtime theme switch. Prefer Nuxt UI for Vue-app controls; keep Astro static and hydrate Vue/Nuxt UI only where real interaction justifies it. Names: kebab-case source filenames, PascalCase component imports/tags, camelCase props, kebab-case template events/slots. Keep filesystem Git case behavior unchanged; rename through an intermediate path when changing only casing.

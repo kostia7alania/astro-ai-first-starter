@@ -1,0 +1,40 @@
+/* Shared semantic dark palette; identical in the Vue and Astro starters. */
+:root {
+  color-scheme: dark;
+  --ui-bg: #101e20;
+  --ui-bg-elevated: #17292a;
+  --ui-border: #304b4c;
+  --ui-text: #ebf4ee;
+  --ui-text-muted: #97b5b2;
+  --starter-accent: #70e4ae;
+  --starter-accent-strong: #a3f4ce;
+  --starter-ink-on-accent: #102822;
+  --starter-code: #0b1817;
+  --starter-selected: #19342e;
+  /* Nuxt UI's semantic CSS tokens must work before any client plugin runs. */
+  --ui-primary: var(--starter-accent);
+  --ui-secondary: #a5b4fc;
+  --ui-success: #70e4ae;
+  --ui-info: #7dd3fc;
+  --ui-warning: #fbbf24;
+  --ui-error: #fb7185;
+  --ui-text-inverted: var(--starter-ink-on-accent);
+  --ui-text-highlighted: var(--ui-text);
+  --ui-text-toned: #b0c7c1;
+  --ui-text-dimmed: #78938f;
+  --ui-bg-muted: #142725;
+  --ui-bg-accented: var(--starter-selected);
+  --ui-bg-inverted: var(--ui-text);
+  --ui-border-muted: #263d40;
+  --ui-border-accented: #4c9b7d;
+  --ui-border-inverted: var(--ui-text);
+  --ui-radius: 0.5rem;
+}
+@theme inline {
+  --color-canvas: var(--ui-bg);
+  --color-panel: var(--ui-bg-elevated);
+  --color-line: var(--ui-border);
+  --color-ink: var(--ui-text);
+  --color-muted: var(--ui-text-muted);
+  --color-accent: var(--starter-accent);
+}

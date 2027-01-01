@@ -7,32 +7,42 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const canonical = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site)
+  : undefined;
 ---
+
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content={description}>
     {canonical && <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#f4f6f9" />
-    <link rel="icon" type="image/svg+xml" href={localPath('mark.svg')} />
+    <meta name="theme-color" content="#101e20">
+    <link rel="icon" type="image/svg+xml" href={localPath('mark.svg')}>
     <title>{title}</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast wrap">
-      <a class="wordmark" href={localPath()}><span class="logo" aria-hidden="true">A<span>.</span></span> Astro / AI-first</a>
+      <a class="wordmark" href={localPath()}
+        ><span class="logo" aria-hidden="true">A<span>.</span></span> Astro /
+        AI-first</a
+      >
       <nav aria-label="Main navigation">
         <a href={localPath('guide/')}>Guide</a>
-        <a href="https://github.com/kostia7alania/astro-ai-first-starter">GitHub ↗</a>
+        <a href="https://github.com/kostia7alania/astro-ai-first-starter"
+          >GitHub ↗</a
+        >
       </nav>
     </header>
     <main id="main" class="wrap"><slot /></main>
     <footer class="wrap footer">
       <span>Astro AI-first starter · MIT</span>
-      <a href="https://github.com/kostia7alania/vue-ai-first-starter">Companion Vue starter ↗</a>
+      <a href="https://github.com/kostia7alania/vue-ai-first-starter"
+        >Companion Vue starter ↗</a
+      >
     </footer>
   </body>
 </html>
