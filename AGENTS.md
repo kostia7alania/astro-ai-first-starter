@@ -20,3 +20,5 @@ Build the smallest complete user-facing change. Read this contract, relevant sou
 
 - For a new project or substantial feature, use `start-project` and `docs/start.md`. For UI use `design-ui` and `docs/design-system.md`. For completion use `verify-change`. Skills are in `.agents/skills/`; only load the applicable skill.
 - Idea = outcome; spec = acceptance; architecture/ADR = decisions; issue or backlog = status; tests/PR = proof. Do not duplicate sources or generate docs for a typo.
+
+- Add optional tooling only for a real requirement; see `docs/integrations.md` for API contracts, server state, UI libraries, localization and release verification.
