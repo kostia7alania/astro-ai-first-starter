@@ -2,7 +2,7 @@
 
 A static content-first template with a real public landing/demo, a small progressively enhanced control, strict types, repeatable browser tests and an agent-ready engineering contract. No AI service, server, database or credentials.
 
-[Live demo](https://kostia7alania.github.io/astro-ai-first-starter/) · [Companion Vue starter](https://github.com/kostia7alania/vue-ai-first-starter)
+[Live demo](https://kostia7alania.ru/astro-ai-first-starter/) · [Companion Vue starter](https://github.com/kostia7alania/vue-ai-first-starter) · [Vue demo](https://kostia7alania.ru/vue-ai-first-starter/)
 
 | Pick                | Best for                                               |
 | ------------------- | ------------------------------------------------------ |
