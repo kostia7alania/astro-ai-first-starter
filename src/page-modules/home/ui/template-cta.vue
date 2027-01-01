@@ -5,8 +5,9 @@
     size="lg"
     class="min-h-12 px-4"
     href="https://github.com/kostia7alania/astro-ai-first-starter/generate"
+    icon="i-lucide-arrow-up-right"
     external
-    >Use this template ↗</UButton
+    >Use this template</UButton
   >
 </template>
 

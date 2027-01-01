@@ -1,0 +1,50 @@
+---
+import Base from '../../../layouts/base.astro';
+import { localPath } from '../../../shared/lib/paths';
+import { UIcon } from '../../../shared/ui';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const entries = [
+  { label: 'Getting started', path: 'guide/', icon: 'i-lucide-book-open' },
+  {
+    label: 'Design and interaction',
+    path: 'guide/design/',
+    icon: 'i-lucide-code-xml',
+  },
+  {
+    label: 'Quality and release',
+    path: 'guide/quality/',
+    icon: 'i-lucide-shield-check',
+  },
+];
+---
+
+<Base title={title} description={description}>
+  <div class="help-layout">
+    <aside class="help-sidebar">
+      <p class="label">HELP CENTER</p>
+      <nav aria-label="Help topics">
+        {entries.map((entry) => {
+          const href = localPath(entry.path);
+          const isCurrent = Astro.url.pathname === href;
+          return (
+            <a href={href} aria-current={isCurrent ? 'page' : undefined}>
+              <UIcon
+                name={entry.icon}
+                class="size-5 shrink-0"
+                aria-hidden="true"
+              />
+              {entry.label}
+            </a>
+          );
+        })}
+      </nav>
+      <a class="back" href={localPath()}>← Back to starter</a>
+    </aside>
+    <article class="guide"><slot /></article>
+  </div>
+</Base>

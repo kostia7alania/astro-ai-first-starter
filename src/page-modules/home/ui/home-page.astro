@@ -1,8 +1,12 @@
 ---
 import Base from '../../../layouts/base.astro';
 import { localPath } from '../../../shared/lib/paths';
+import { UIcon } from '../../../shared/ui';
 import { StackPicker } from '../components/stack-choice';
 import TemplateCta from './template-cta.vue';
+
+const buildDate = process.env.BUILD_DATE;
+const buildSha = process.env.BUILD_SHA?.slice(0, 7);
 ---
 
 <Base
@@ -24,12 +28,35 @@ import TemplateCta from './template-cta.vue';
       <div class="actions">
         <TemplateCta />
         <a class="button secondary" href={localPath('guide/')}
-          >Read the guide</a
+          >Explore the help center</a
         >
       </div>
       <p class="stack-line">
         Astro 7 · Vue 3 · Nuxt UI 4 · Tailwind 4 · TypeScript 6
       </p>
+      <details class="build-badge">
+        <summary>
+          <UIcon
+            name="i-lucide-calendar-clock"
+            class="size-4"
+            aria-hidden="true"
+          />
+          {buildDate ? (
+            <>
+              Built{' '}
+              <time datetime={buildDate}>
+                {buildDate.slice(0, 16).replace('T', ' ')} UTC
+              </time>
+            </>
+          ) : (
+            'Local build'
+          )}
+        </summary>
+        <p class="build-badge-copy">
+          Built from {buildSha || 'your local checkout'}. No private metadata or
+          runtime service.
+        </p>
+      </details>
     </div>
     <aside class="architecture" aria-label="Static-first architecture">
       <div class="panel-top">
@@ -55,10 +82,26 @@ import TemplateCta from './template-cta.vue';
     </aside>
   </section>
   <section class="proof" aria-label="Template characteristics">
-    <div><strong>Static</strong><span>No backend or AI API required</span></div>
-    <div><strong>Strict</strong><span>Astro and TypeScript checks</span></div>
     <div>
-      <strong>Tested</strong><span>Unit and Chromium browser tests</span>
+      <UIcon
+        name="i-lucide-code-xml"
+        class="size-6 text-accent"
+        aria-hidden="true"
+      /><strong>Static</strong><span>No backend or AI API required</span>
+    </div>
+    <div>
+      <UIcon
+        name="i-lucide-clipboard-check"
+        class="size-6 text-accent"
+        aria-hidden="true"
+      /><strong>Strict</strong><span>Astro and TypeScript checks</span>
+    </div>
+    <div>
+      <UIcon
+        name="i-lucide-shield-check"
+        class="size-6 text-accent"
+        aria-hidden="true"
+      /><strong>Tested</strong><span>Unit and Chromium browser tests</span>
     </div>
   </section>
   <StackPicker />

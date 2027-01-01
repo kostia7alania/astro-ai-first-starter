@@ -15,7 +15,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'pnpm preview --port 4181',
+    command: 'pnpm build && pnpm preview --port 4181',
     url: `http://127.0.0.1:4181${base}`,
     reuseExistingServer: false,
     timeout: 60_000,

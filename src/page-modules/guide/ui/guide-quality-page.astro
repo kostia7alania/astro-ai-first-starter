@@ -1,0 +1,44 @@
+---
+import GuideShell from './guide-shell.astro';
+---
+
+<GuideShell
+  title="Quality and release · Astro AI-first"
+  description="Run deterministic checks and verify a real deployment."
+>
+  <p class="label">Engineering guide / quality</p>
+  <h1>Ship proof, not promises.</h1>
+  <p class="lede">
+    A green editor does not mean production works. Make the evidence part of the
+    workflow.
+  </p>
+  <h2>Run the gates</h2>
+  <pre><code>pnpm check
+pnpm exec playwright install chromium
+pnpm verify</code></pre>
+  <p>
+    Formatting, type checking, test ownership, unit and browser scenarios,
+    dependency audits and a bundle budget. Never claim a test ran unless you
+    actually ran it.
+  </p>
+  <h2>Publish deliberately</h2>
+  <p>
+    Choose the correct base path, enable publishing for your own repository,
+    inspect the built output and verify the real HTTPS URL. Record the verified
+    commit and know how to return to a prior build.
+  </p>
+  <details>
+    <summary>Why is the release separate?</summary>
+    <p>
+      CI verifies untrusted pull requests with read-only permissions. Publishing
+      requires the approved main branch and a separate job with only the
+      privileges it needs.
+    </p>
+  </details>
+  <p>
+    <a
+      href="https://github.com/kostia7alania/astro-ai-first-starter/blob/main/docs/start.md"
+      >New project and deployment checklist ↗</a
+    >
+  </p>
+</GuideShell>

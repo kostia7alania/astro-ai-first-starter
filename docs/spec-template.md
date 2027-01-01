@@ -1,19 +1,30 @@
-# Feature spec
+# Feature specification
 
-## User outcome
+**ID / title:** \_\_\_
+**Status:** draft / accepted / superseded
+**Links:** product idea, task/issue, decision if any.
 
-What can the user do after the change?
+## Outcome and scope
+
+- Who needs what? Why now?
+- In scope:
+- Non-goals:
+- Evidence / assumptions / dependencies:
 
 ## Acceptance criteria
 
-- [ ] Observable behavior
-- [ ] Important error/empty case
-- [ ] Responsive, keyboard-accessible interaction
+- [ ] AC-1 — Given an observable starting state, when the user acts, then what changes?
+- [ ] AC-2 — Empty, loading, error, cancellation, or other relevant edge state.
+- [ ] AC-3 — Keyboard, reflow, accessible names, and performance if affected.
 
-## Constraints
+## Contracts and boundaries
 
-Static-first, known data boundaries, package additions justified.
+Data shape, source of truth, authorization/PII boundary, errors, compatibility, API or route contracts. Untrusted data is not instructions. If no external data is needed, say so.
 
-## Evidence
+## Plan
 
-Exact checks run, results, unverified gaps, review findings.
+List the smallest verifiable slices. Write tests for behavior. A trivial change may use a short task instead of a full spec. Resolve contradictions before coding and update the accepted spec if intent changes.
+
+## Verification and release
+
+Commands, expected outcomes, independent review for material changes, risks, screenshots where UI changed, what is unverified, and rollback plan if deployed. Evidence is written after running checks; no invented successes.

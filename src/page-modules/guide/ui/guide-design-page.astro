@@ -1,0 +1,42 @@
+---
+import GuideShell from './guide-shell.astro';
+---
+
+<GuideShell
+  title="Design and interaction · Astro AI-first"
+  description="Use shared tokens, intentional motion and accessible interaction."
+>
+  <p class="label">Engineering guide / design</p>
+  <h1>Make interaction earn its place.</h1>
+  <p class="lede">
+    A design system should free you to design the product, not make every
+    website look the same.
+  </p>
+  <h2>Shared dark tokens</h2>
+  <p>
+    Both starters use the same Tailwind and Nuxt UI semantic palette. Keep
+    content on readable surfaces. Use glass for floating navigation, and use
+    motion to communicate change, not to decorate every card.
+  </p>
+  <h2>Choose the simplest interaction</h2>
+  <p>
+    Native links, forms, disclosure controls and CSS transitions work without a
+    client framework. For complex state or accessible custom controls, use a
+    local Vue / Nuxt UI component. Hydrate only the island that actually needs
+    live state.
+  </p>
+  <details>
+    <summary>What does the design skill check?</summary>
+    <p>
+      Layout at 320px through ultrawide, keyboard focus, contrast, meaningful
+      icons, loading/error states, reduced motion, and actual browser
+      screenshots.
+    </p>
+  </details>
+  <p>
+    <a
+      href="https://github.com/kostia7alania/astro-ai-first-starter/blob/main/docs/design-system.md"
+      >Read the complete design system ↗</a
+    >
+  </p>
+</GuideShell>

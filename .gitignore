@@ -7,3 +7,9 @@
 /.env.*
 !.env.example
 .DS_Store
+
+# Versioned agent skills; ignore other local agent state.
+!.agents/
+.agents/*
+!.agents/skills/
+!.agents/skills/**

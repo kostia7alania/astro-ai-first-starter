@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 @import "./theme.css";
+@import "./motion.css";
 *,
 *::before,
 *::after {
@@ -34,7 +35,7 @@ a:where(:not([data-slot="base"])) {
 }
 .skip:focus {
   transform: translateY(0);
-  z-index: 4;
+  z-index: 40;
 }
 .mast {
   display: flex;
@@ -452,5 +453,99 @@ summary:focus-visible {
   }
   .workflow {
     padding: 18px;
+  }
+}
+
+/* MPA view transitions are opt-in CSS, not an Astro client router. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: var(--motion-duration);
+    animation-timing-function: var(--motion-ease);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+.build-badge {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--ui-text-muted);
+}
+.build-badge summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  color: var(--ui-text);
+}
+.build-badge-copy {
+  margin-top: 8px;
+}
+.button.secondary:hover {
+  background: var(--ui-bg-elevated);
+  border-color: var(--ui-border-accented);
+}
+
+.help-layout {
+  display: grid;
+  grid-template-columns: minmax(185px, 235px) minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 68px);
+  padding-block: 36px 64px;
+}
+.help-sidebar {
+  align-self: start;
+  position: sticky;
+  top: var(--header-offset);
+  min-width: 0;
+}
+.help-sidebar nav {
+  display: grid;
+  gap: 6px;
+}
+.help-sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--ui-text);
+  text-decoration: none;
+  transition: background-color var(--motion-duration) var(--motion-ease);
+}
+.help-sidebar nav a[aria-current="page"] {
+  border-color: var(--ui-border-accented);
+  background: var(--starter-selected);
+}
+.help-sidebar nav a:hover {
+  background: var(--ui-bg-elevated);
+}
+.help-layout .guide {
+  padding-block: 0 32px;
+  min-width: 0;
+  max-width: 760px;
+}
+@media (max-width: 760px) {
+  .help-layout {
+    grid-template-columns: 1fr;
+  }
+  .help-sidebar {
+    position: static;
+  }
+  .help-sidebar .back {
+    margin-top: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .help-sidebar nav a {
+    transition: none;
   }
 }

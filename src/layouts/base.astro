@@ -20,12 +20,23 @@ const canonical = Astro.site
     <meta name="description" content={description}>
     {canonical && <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#101e20">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:type" content="website">
+    {canonical && <meta property="og:url" content={canonical} />}
     <link rel="icon" type="image/svg+xml" href={localPath('mark.svg')}>
+    <link rel="apple-touch-icon" href={localPath('apple-touch-icon.png')}>
+    {Astro.site && (
+      <meta
+        property="og:image"
+        content={new URL(localPath('og.png'), Astro.site)}
+      />
+    )}
     <title>{title}</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="mast wrap">
+    <header class="mast wrap glass-nav">
       <a class="wordmark" href={localPath()}
         ><span class="logo" aria-hidden="true">A<span>.</span></span> Astro /
         AI-first</a
@@ -37,7 +48,7 @@ const canonical = Astro.site
         >
       </nav>
     </header>
-    <main id="main" class="wrap"><slot /></main>
+    <main id="main" tabindex="-1" class="wrap"><slot /></main>
     <footer class="wrap footer">
       <span>Astro AI-first starter · MIT</span>
       <a href="https://github.com/kostia7alania/vue-ai-first-starter"
