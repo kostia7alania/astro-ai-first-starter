@@ -8,7 +8,7 @@ permissions:
   contents: read
 env:
   PAGES_BASE: "${{ vars.PAGES_BASE || format('/{0}/', github.event.repository.name) }}"
-  SITE_URL: ${{ vars.PAGES_ORIGIN }}
+  SITE_URL: ${{ vars.PAGES_ORIGIN || (github.repository == 'kostia7alania/astro-ai-first-starter' && 'https://kostia7alania.ru') || format('https://{0}.github.io', github.repository_owner) }}
 jobs:
   verify:
     concurrency:

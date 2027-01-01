@@ -14,6 +14,7 @@ export default defineConfig({
   output: 'static',
   integrations: [vue({ appEntrypoint: '/src/vue-entry.ts' })],
   vite: {
+    preview: { strictPort: true },
     plugins: [
       ui({
         components: false,

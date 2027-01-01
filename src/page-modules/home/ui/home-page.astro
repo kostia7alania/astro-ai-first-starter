@@ -4,156 +4,150 @@ import { localPath } from '../../../shared/lib/paths';
 import { UIcon } from '../../../shared/ui';
 import { StackPicker } from '../components/stack-choice';
 import TemplateCta from './template-cta.vue';
-
-const buildDate = process.env.BUILD_DATE;
-const buildSha = process.env.BUILD_SHA?.slice(0, 7);
+import './landing.css';
 ---
 
 <Base
   title="Astro AI-first starter"
   description="Build content-first sites with Astro, static HTML, explicit islands and a tested AI-first engineering workflow."
 >
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="label">Content-first template / 01</p>
-      <h1>
-        Less JavaScript.<br>
-        <span class="text-accent">More website.</span>
-      </h1>
-      <p class="lede">
-        Start with static HTML, then add interaction where it earns its place. A
-        real Astro starter for humans and coding agents, with a clear contract
-        from the first commit.
-      </p>
-      <div class="actions">
-        <TemplateCta />
-        <a class="button secondary" href={localPath('guide/')}
-          >Explore the help center</a
-        >
-      </div>
-      <p class="stack-line">
-        Astro 7 · Vue 3 · Nuxt UI 4 · Tailwind 4 · TypeScript 6
-      </p>
-      <details class="build-badge">
-        <summary>
-          <UIcon
-            name="i-lucide-calendar-clock"
-            class="size-4"
-            aria-hidden="true"
-          />
-          {buildDate ? (
-            <>
-              Built{' '}
-              <time datetime={buildDate}>
-                {buildDate.slice(0, 16).replace('T', ' ')} UTC
-              </time>
-            </>
-          ) : (
-            'Local build'
-          )}
-        </summary>
-        <p class="build-badge-copy">
-          Built from {buildSha || 'your local checkout'}. No private metadata or
-          runtime service.
+  <section class="landing">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow hero-label">
+          <span class="signal"></span> OPEN SOURCE · AI-FIRST FRONTEND
         </p>
-      </details>
-    </div>
-    <aside class="architecture" aria-label="Static-first architecture">
-      <div class="panel-top">
-        <span>build → browser</span
-        ><span class="signal">● static by default</span>
+        <h1>From a prompt<br>to <span class="accent">production.</span></h1>
+        <p class="intro">
+          A compact Astro starter for content sites. Give any coding agent a
+          clear contract, ship a working feature, and prove it with tests rather
+          than promises.
+        </p>
+        <div class="actions">
+          <TemplateCta />
+          <a class="secondary-link" href={localPath('guide/')}
+            >Explore the help center
+            <UIcon
+              name="i-lucide-arrow-up-right"
+              class="size-4"
+              aria-hidden="true"
+            /></a
+          >
+        </div>
+        <p class="micro">
+          MIT licensed · No API key, AI subscription or backend required
+        </p>
       </div>
-      <div class="render-block">
-        <span class="label">Build time</span
-        ><strong>Astro pages + layouts</strong
-        ><small>HTML, CSS, metadata</small>
-      </div>
-      <div class="connector" aria-hidden="true"></div>
-      <div class="render-block browser">
-        <span class="label">Browser</span><strong>Ready-to-read page</strong
-        ><small>No hydration for static content</small>
-        <div class="island">
-          + optional island <span>only where needed</span>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dots" aria-hidden="true">● ● ●</span
+          ><span>terminal / starter</span><span>01</span>
+        </div>
+        <div class="terminal-body">
+          <p class="terminal-label">01 / BOOTSTRAP</p>
+          <p>
+            <span class="prompt">$</span> pnpm install --frozen-lockfile
+            --ignore-scripts
+          </p>
+          <p><span class="prompt">$</span> pnpm dev</p>
+          <p class="terminal-label">02 / IMPLEMENT</p>
+          <p>Read AGENTS.md → define acceptance criteria → build one slice.</p>
+          <p class="terminal-label">03 / PROVE</p>
+          <p><span class="prompt">$</span> pnpm verify</p>
+          <p class="checks">
+            <span>✓</span> Types <span>✓</span> Unit <span>✓</span> E2E
+            <span>✓</span> Bundle
+          </p>
         </div>
       </div>
-      <div class="panel-bottom">
-        <code>pnpm verify</code><span>checks → deploy</span>
+    </div>
+
+    <div class="stack">
+      <span>Vue 3</span><span>Vite 8</span><span>Native TS7</span
+      ><span>Nuxt UI 4</span><span>FSD Lite</span><span>Playwright</span>
+    </div>
+
+    <section class="explain" aria-labelledby="workflow-title">
+      <p class="eyebrow">BUILT FOR AGENTS, NOT TIED TO ONE</p>
+      <h2 id="workflow-title">A reliable loop, out of the box.</h2>
+      <div class="cards">
+        <article>
+          <UIcon
+            name="i-lucide-clipboard-check"
+            class="size-6 text-accent"
+            aria-hidden="true"
+          />
+          <h3>Specify</h3>
+          <p>
+            AGENTS.md, explicit boundaries and acceptance criteria constrain the
+            task before code changes.
+          </p>
+        </article>
+        <article>
+          <UIcon
+            name="i-lucide-code-xml"
+            class="size-6 text-accent"
+            aria-hidden="true"
+          />
+          <h3>Implement</h3>
+          <p>
+            Static Astro pages, explicit Vue islands and local UI imports keep
+            the footprint small.
+          </p>
+        </article>
+        <article>
+          <UIcon
+            name="i-lucide-shield-check"
+            class="size-6 text-accent"
+            aria-hidden="true"
+          />
+          <h3>Verify</h3>
+          <p>
+            One command checks lint, architecture, strict TypeScript, unit
+            tests, the browser and bundle size.
+          </p>
+        </article>
       </div>
-    </aside>
-  </section>
-  <section class="proof" aria-label="Template characteristics">
-    <div>
-      <UIcon
-        name="i-lucide-code-xml"
-        class="size-6 text-accent"
-        aria-hidden="true"
-      /><strong>Static</strong><span>No backend or AI API required</span>
-    </div>
-    <div>
-      <UIcon
-        name="i-lucide-clipboard-check"
-        class="size-6 text-accent"
-        aria-hidden="true"
-      /><strong>Strict</strong><span>Astro and TypeScript checks</span>
-    </div>
-    <div>
-      <UIcon
-        name="i-lucide-shield-check"
-        class="size-6 text-accent"
-        aria-hidden="true"
-      /><strong>Tested</strong><span>Unit and Chromium browser tests</span>
-    </div>
-  </section>
-  <StackPicker />
-  <section class="compare" aria-labelledby="compare-title">
-    <h2 id="compare-title">Two starters, one engineering contract.</h2>
-    <div class="comparison">
-      <article>
-        <span class="tag">This template</span>
-        <h3>Astro</h3>
-        <p>
-          Best for marketing, docs, portfolios, articles, SEO and fast content
-          pages. Add framework islands only for complex interactive sections.
-        </p>
-        <a href="https://github.com/kostia7alania/astro-ai-first-starter"
-          >Astro repository ↗</a
-        >
-      </article>
-      <article>
-        <span class="tag alt">Companion template</span>
-        <h3>Vue + Vite</h3>
-        <p>
-          Best for admin panels, product apps and complex client-side workflows.
-          Shared state and component-driven UI are first-class.
-        </p>
-        <a href="https://kostia7alania.ru/vue-ai-first-starter/"
-          >Try Vue demo ↗</a
-        >
-        ·
-        <a href="https://github.com/kostia7alania/vue-ai-first-starter"
-          >Vue repository ↗</a
-        >
-      </article>
-    </div>
-  </section>
-  <section class="workflow" aria-labelledby="workflow-title">
-    <h2 id="workflow-title">Give an agent a task, not a maze.</h2>
-    <ol>
-      <li>
-        <strong>Specify</strong
-        ><span>Define the outcome and acceptance criteria.</span>
-      </li>
-      <li>
-        <strong>Implement</strong
-        ><span>Keep static content static and isolate changes.</span>
-      </li>
-      <li>
-        <strong>Verify</strong
-        ><span
-          >Run repeatable checks, review the diff and report evidence.</span
-        >
-      </li>
-    </ol>
-    <a href={localPath('guide/')}>See the complete workflow →</a>
+      <a class="guide-link" href={localPath('guide/')}
+        ><UIcon name="i-lucide-book-open" class="size-4" aria-hidden="true" />
+        Product idea → spec → task → verified release</a
+      >
+    </section>
+
+    <StackPicker />
+    <section class="explain" aria-labelledby="chooser-title">
+      <p class="eyebrow">CHOOSE THE RIGHT STARTER</p>
+      <h2 id="chooser-title">Application or content site?</h2>
+      <div class="compare">
+        <article>
+          <span class="tag">APP-FIRST</span>
+          <h3>Vue + Vite</h3>
+          <p>
+            Choose this for authenticated dashboards, tools, data-heavy screens
+            and long-lived client state.
+          </p>
+          <a href="https://kostia7alania.ru/vue-ai-first-starter/"
+            >Try Vue demo ↗</a
+          >
+          ·
+          <a href="https://github.com/kostia7alania/vue-ai-first-starter"
+            >Source ↗</a
+          >
+        </article>
+        <article class="chosen">
+          <span class="tag">THIS TEMPLATE</span>
+          <h3>Astro + optional islands</h3>
+          <p>
+            Choose Astro for landing pages, docs, blogs and mostly static
+            content. Hydrate only the parts that need interaction.
+          </p>
+          <a href={localPath('guide/')}>Open guide →</a>
+          ·
+          <a href="https://github.com/kostia7alania/astro-ai-first-starter"
+            >Source ↗</a
+          >
+        </article>
+      </div>
+    </section>
   </section>
 </Base>

@@ -10,7 +10,7 @@ Astro: use static output by default. The checker uses TS6 until TS7 is supported
 
 ## GitHub Pages
 
-The source repository publishes on main after verification. For a newly created repository, select GitHub Actions as the Pages source and set the Actions repository variable `PUBLISH_PAGES=true` explicitly. For a project subpath use `PAGES_BASE=/repo/` and `SITE_URL=https://user.github.io`; for a root/custom deployment use `PAGES_BASE=/`. Verify with the same base used on the target. The static build is in dist/.
+The source repository publishes on main after verification. For a newly created repository, select GitHub Actions as the Pages source and set the Actions repository variable `PUBLISH_PAGES=true` explicitly. For a project subpath use `PAGES_BASE=/repo/` and the Actions variable `PAGES_ORIGIN=https://user.github.io`; for a root/custom deployment use `PAGES_BASE=/`. For local verification, use `PAGES_BASE` and `SITE_URL` environment variables. Verify with the same base used on the target. The static build is in dist/.
 
 ## Editor
 

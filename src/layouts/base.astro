@@ -1,5 +1,6 @@
 ---
 import { localPath } from '../shared/lib/paths';
+import { UIcon } from '../shared/ui';
 import '../shared/styles/global.css';
 
 interface Props {
@@ -7,6 +8,8 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+const buildDate = process.env.BUILD_DATE;
+const buildSha = process.env.BUILD_SHA?.slice(0, 7);
 const canonical = Astro.site
   ? new URL(Astro.url.pathname, Astro.site)
   : undefined;
@@ -42,18 +45,48 @@ const canonical = Astro.site
         AI-first</a
       >
       <nav aria-label="Main navigation">
-        <a href={localPath('guide/')}>Guide</a>
+        <a
+          href={localPath()}
+          aria-current={Astro.url.pathname === localPath() ? 'page' : undefined}
+          >Home</a
+        >
+        <a
+          href={localPath('guide/')}
+          aria-current={Astro.url.pathname.startsWith(localPath('guide/'))
+            ? 'page'
+            : undefined}
+          >Guide</a
+        >
         <a href="https://github.com/kostia7alania/astro-ai-first-starter"
           >GitHub ↗</a
         >
       </nav>
     </header>
     <main id="main" tabindex="-1" class="wrap"><slot /></main>
-    <footer class="wrap footer">
+    <footer class="wrap footer site-footer">
       <span>Astro AI-first starter · MIT</span>
       <a href="https://github.com/kostia7alania/vue-ai-first-starter"
         >Companion Vue starter ↗</a
       >
+      <details class="build-badge">
+        <summary>
+          <UIcon
+            name="i-lucide-calendar-clock"
+            class="size-4"
+            aria-hidden="true"
+          />{buildDate ? (
+            <>
+              Built{' '}
+              <time datetime={buildDate}>
+                {buildDate.slice(0, 16).replace('T', ' ')} UTC
+              </time>
+            </>
+          ) : (
+            'Local build'
+          )}
+        </summary>
+        <p>Commit {buildSha || 'local checkout'}</p>
+      </details>
     </footer>
   </body>
 </html>

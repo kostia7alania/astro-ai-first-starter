@@ -3,7 +3,7 @@
     color="primary"
     variant="solid"
     size="lg"
-    class="min-h-12 px-4"
+    class="primary-link"
     href="https://github.com/kostia7alania/astro-ai-first-starter/generate"
     icon="i-lucide-arrow-up-right"
     external

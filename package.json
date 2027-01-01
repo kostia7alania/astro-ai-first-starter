@@ -14,7 +14,7 @@
     "typecheck": "astro check && vue-tsc --noEmit -p tsconfig.vue.json",
     "lint": "biome ci .",
     "format": "biome format --write .",
-    "test": "node --test 'src/**/test/*.test.ts'",
+    "test": "node --test \"src/**/test/*.test.ts\"",
     "test:e2e": "playwright test",
     "check:bundle": "node scripts/check-bundle.mjs",
     "check": "pnpm lint && pnpm check:structure && pnpm check:svg && pnpm typecheck && pnpm test && pnpm build && pnpm check:bundle",

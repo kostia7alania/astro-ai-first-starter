@@ -20,7 +20,7 @@ test('static landing is meaningful with JavaScript disabled', async ({
       .evaluate((el) => getComputedStyle(el).colorScheme),
   ).toBe('dark');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Less JavaScript.',
+    'From a prompt',
   );
   const cta = page.getByRole('link', { name: /Use this template/ });
   await expect(cta).toHaveAttribute('href', /github\.com/);
@@ -94,7 +94,7 @@ test('progressive motion respects reduced-motion and history navigation', async 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Less JavaScript.',
+    'From a prompt',
   );
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(600);
 });
@@ -157,6 +157,7 @@ test('build metadata and bundled icons do not need any external HTTP requests', 
   });
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('./');
+  await expect(page.locator('footer .build-badge')).toHaveCount(1);
   if (process.env.BUILD_DATE) {
     await expect(page.locator('time')).toHaveAttribute(
       'datetime',
